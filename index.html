@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projet PENA — École Numérique Solaire d'Ambalanirana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:  #1A3C2A;
+  --mid:     #2C6E49;
+  --sage:    #4C956C;
+  --gold:    #F4A301;
+  --gold2:   #E8920A;
+  --cream:   #FEFDF5;
+  --text:    #1C2B20;
+  --muted:   #5A7A65;
+  --card:    #EDF5F0;
+  --white:   #ffffff;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 4rem;background:rgba(26,60,42,.95);backdrop-filter:blur(12px);transition:padding .3s}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--gold);letter-spacing:.05em}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,.8);text-decoration:none;font-size:.875rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--forest);padding:.5rem 1.25rem;border-radius:2rem;font-weight:500;font-size:.875rem;text-decoration:none;transition:background .2s,transform .15s}
+.nav-cta:hover{background:var(--gold2);transform:translateY(-1px)}
+
+/* ── HERO ── */
+.hero{min-height:100vh;background:var(--forest);display:grid;place-items:center;position:relative;overflow:hidden;padding:6rem 4rem 4rem}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 70% 40%, #2C6E4922, transparent), radial-gradient(ellipse 50% 80% at 20% 80%, #F4A30110, transparent);pointer-events:none}
+.hero-circles{position:absolute;inset:0;pointer-events:none}
+.circle{position:absolute;border-radius:50%;border:1px solid rgba(244,163,1,.12)}
+.c1{width:600px;height:600px;top:-200px;right:-150px}
+.c2{width:400px;height:400px;top:-50px;right:50px}
+.c3{width:200px;height:200px;top:100px;right:175px}
+.hero-content{max-width:1100px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+.hero-left{}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(244,163,1,.15);color:var(--gold);font-size:.75rem;font-weight:500;padding:.35rem .85rem;border-radius:2rem;border:1px solid rgba(244,163,1,.3);letter-spacing:.06em;text-transform:uppercase;margin-bottom:1.75rem;animation:fadeUp .8s ease both}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,5vw,4.5rem);font-weight:900;color:var(--white);line-height:1.05;margin-bottom:1rem;animation:fadeUp .8s .1s ease both}
+.hero-title span{color:var(--gold)}
+.hero-sub{font-size:1.05rem;color:rgba(255,255,255,.65);line-height:1.7;max-width:440px;margin-bottom:2.5rem;font-weight:300;animation:fadeUp .8s .2s ease both}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .8s .3s ease both}
+.btn-primary{background:var(--gold);color:var(--forest);padding:.85rem 2rem;border-radius:2rem;font-weight:500;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:.5rem}
+.btn-primary:hover{background:var(--gold2);transform:translateY(-2px);box-shadow:0 8px 24px rgba(244,163,1,.3)}
+.btn-outline{border:1px solid rgba(255,255,255,.3);color:var(--white);padding:.85rem 2rem;border-radius:2rem;font-weight:400;text-decoration:none;transition:all .2s}
+.btn-outline:hover{border-color:rgba(255,255,255,.6);background:rgba(255,255,255,.07)}
+.hero-right{animation:fadeUp .8s .4s ease both}
+.hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.stat-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:1.5rem;transition:background .2s}
+.stat-card:hover{background:rgba(255,255,255,.1)}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:700;color:var(--gold);line-height:1}
+.stat-label{font-size:.8rem;color:rgba(255,255,255,.55);margin-top:.35rem;font-weight:400;line-height:1.4}
+.stat-card.accent{background:rgba(244,163,1,.12);border-color:rgba(244,163,1,.25)}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:rgba(255,255,255,.3);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;animation:bounce 2s infinite}
+.scroll-dot{width:1px;height:40px;background:linear-gradient(to bottom, rgba(255,255,255,.3), transparent)}
+
+/* ── SECTIONS COMMON ── */
+section{padding:6rem 4rem}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-tag{font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--sage);margin-bottom:.75rem}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,3.5vw,2.8rem);font-weight:700;color:var(--forest);line-height:1.15;margin-bottom:1rem}
+.section-desc{font-size:1rem;color:var(--muted);line-height:1.75;max-width:600px;font-weight:300}
+
+/* ── PROBLÈME ── */
+.problem{background:var(--forest)}
+.problem .section-title{color:var(--white)}
+.problem .section-tag{color:var(--gold);opacity:.8}
+.problem .section-desc{color:rgba(255,255,255,.55)}
+.problem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:3rem}
+.prob-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.75rem;transition:all .25s}
+.prob-card:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
+.prob-icon{font-size:1.75rem;margin-bottom:1rem}
+.prob-title{font-size:1rem;font-weight:500;color:var(--white);margin-bottom:.5rem}
+.prob-desc{font-size:.875rem;color:rgba(255,255,255,.5);line-height:1.6}
+.prob-stat{font-family:'Playfair Display',serif;font-size:2.2rem;color:var(--gold);font-weight:700;margin-top:1rem}
+
+/* ── SOLUTION ── */
+.solution{background:var(--cream)}
+.composantes{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:3rem}
+.comp-card{background:var(--white);border:1px solid rgba(44,110,73,.12);border-radius:20px;padding:1.75rem;transition:all .25s;position:relative;overflow:hidden}
+.comp-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;transition:height .25s}
+.comp-card.c1b::before{background:var(--gold)}
+.comp-card.c2b::before{background:var(--mid)}
+.comp-card.c3b::before{background:#028090}
+.comp-card.c4b::before{background:#993C1D}
+.comp-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(26,60,42,.1)}
+.comp-card:hover::before{height:5px}
+.comp-num{font-size:.7rem;font-weight:500;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-bottom:.75rem}
+.comp-icon{font-size:2rem;margin-bottom:1rem}
+.comp-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--forest);margin-bottom:.75rem}
+.comp-list{list-style:none;display:flex;flex-direction:column;gap:.4rem}
+.comp-list li{font-size:.83rem;color:var(--muted);padding-left:1rem;position:relative;line-height:1.5}
+.comp-list li::before{content:'→';position:absolute;left:0;color:var(--sage);font-size:.75rem}
+
+/* ── IMPACT ── */
+.impact{background:var(--mid);position:relative;overflow:hidden}
+.impact::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 100% at 80% 50%, rgba(244,163,1,.08), transparent)}
+.impact .section-title{color:var(--white)}
+.impact .section-tag{color:var(--gold);opacity:.7}
+.impact .section-desc{color:rgba(255,255,255,.6)}
+.ben-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem}
+.ben-card{text-align:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:2rem 1rem;transition:all .25s}
+.ben-card:hover{background:rgba(255,255,255,.12);transform:translateY(-3px)}
+.ben-icon{font-size:2rem;margin-bottom:.75rem}
+.ben-num{font-family:'Playfair Display',serif;font-size:3rem;font-weight:700;color:var(--gold);line-height:1}
+.ben-label{font-size:.85rem;font-weight:500;color:var(--white);margin-top:.4rem}
+.ben-sub{font-size:.75rem;color:rgba(255,255,255,.45);margin-top:.25rem}
+.impact-list{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.impact-item{display:flex;align-items:flex-start;gap:1rem;background:rgba(255,255,255,.06);border-radius:14px;padding:1.25rem}
+.impact-ico{font-size:1.4rem;flex-shrink:0;margin-top:.1rem}
+.impact-text{font-size:.875rem;color:rgba(255,255,255,.7);line-height:1.6}
+
+/* ── ANCRAGE ── */
+.ancrage{background:var(--cream)}
+.ancrage-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem}
+.anc-card{background:var(--white);border:1px solid rgba(44,110,73,.1);border-radius:20px;padding:2rem;transition:transform .25s}
+.anc-card:hover{transform:translateY(-4px)}
+.anc-badge{display:inline-block;font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .75rem;border-radius:2rem;margin-bottom:1rem}
+.anc-title{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;color:var(--forest);margin-bottom:1rem}
+.anc-items{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.anc-items li{font-size:.875rem;color:var(--muted);padding-left:1.1rem;position:relative;line-height:1.5}
+.anc-items li::before{content:'•';position:absolute;left:0;font-size:1rem;line-height:1.4}
+
+/* ── PHASES ── */
+.phases{background:var(--forest)}
+.phases .section-title{color:var(--white)}
+.phases .section-tag{color:var(--gold);opacity:.7}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;position:relative}
+.timeline::before{content:'';position:absolute;top:2rem;left:calc(33.3% + .75rem);right:calc(33.3% + .75rem);height:2px;background:rgba(255,255,255,.1)}
+.phase-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2rem;transition:all .25s}
+.phase-card:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.phase-dot{width:1rem;height:1rem;border-radius:50%;margin-bottom:1.5rem}
+.phase-period{font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:.35rem}
+.phase-title{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--white);font-weight:700;margin-bottom:1rem}
+.phase-items{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.phase-items li{font-size:.83rem;color:rgba(255,255,255,.55);padding-left:1rem;position:relative;line-height:1.5}
+.phase-items li::before{content:'✓';position:absolute;left:0;font-size:.75rem;color:var(--gold)}
+
+/* ── BUDGET ── */
+.budget{background:var(--cream)}
+.budget-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3rem}
+.budget-bars{display:flex;flex-direction:column;gap:1rem}
+.b-item{display:flex;flex-direction:column;gap:.4rem}
+.b-label{display:flex;justify-content:space-between;font-size:.83rem}
+.b-name{color:var(--text);font-weight:500}
+.b-val{color:var(--muted)}
+.b-track{background:rgba(44,110,73,.12);border-radius:4px;height:8px;overflow:hidden}
+.b-fill{height:100%;border-radius:4px;transition:width 1.2s cubic-bezier(.4,0,.2,1)}
+.funders{display:flex;flex-direction:column;gap:.85rem}
+.funder-row{display:flex;align-items:center;justify-content:space-between;background:var(--white);border:1px solid rgba(44,110,73,.1);border-radius:12px;padding:1rem 1.25rem}
+.funder-left{display:flex;align-items:center;gap:.75rem}
+.funder-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.funder-name{font-size:.9rem;font-weight:500;color:var(--text)}
+.funder-pct{font-family:'Playfair Display',serif;font-size:1.3rem;font-weight:700;color:var(--forest)}
+.budget-total{background:var(--forest);border-radius:16px;padding:1.5rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem}
+.bt-label{font-size:.8rem;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.08em}
+.bt-val{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--gold);font-weight:700}
+
+/* ── PARTENAIRES ── */
+.partners{background:var(--forest)}
+.partners .section-title{color:var(--white)}
+.partners .section-tag{color:var(--gold);opacity:.7}
+.partners-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:3rem}
+.partner-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2rem;transition:all .25s}
+.partner-card:hover{background:rgba(255,255,255,.1);transform:translateY(-4px)}
+.partner-type{font-size:.68rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.partner-name{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--white);font-weight:700;margin-bottom:.6rem}
+.partner-role{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.6;margin-bottom:1rem}
+.partner-offer{font-size:.8rem;color:rgba(255,255,255,.35);font-style:italic;padding-top:.75rem;border-top:1px solid rgba(255,255,255,.08)}
+
+/* ── CTA ── */
+.cta{background:var(--cream);text-align:center}
+.cta-inner{max-width:640px;margin:0 auto}
+.cta .section-title{margin-bottom:.75rem}
+.cta .section-desc{margin:0 auto 2.5rem}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.cta-card{background:var(--white);border:1px solid rgba(44,110,73,.12);border-radius:20px;padding:2.5rem;max-width:480px;margin:3rem auto 0;text-align:left}
+.cta-contact-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.cta-contact-val{font-size:1.1rem;font-weight:500;color:var(--forest)}
+.cta-contact-val a{color:var(--forest);text-decoration:none}
+.cta-contact-val a:hover{color:var(--gold2)}
+.cta-divider{height:1px;background:rgba(44,110,73,.1);margin:1rem 0}
+
+/* ── FOOTER ── */
+footer{background:var(--forest);padding:2.5rem 4rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:gap}
+.foot-logo{font-family:'Playfair Display',serif;font-size:1.25rem;color:var(--gold)}
+.foot-text{font-size:.78rem;color:rgba(255,255,255,.3)}
+.odd-badges{display:flex;gap:.5rem}
+.odd-b{background:rgba(244,163,1,.15);border:1px solid rgba(244,163,1,.3);color:var(--gold);font-size:.68rem;font-weight:500;padding:.3rem .6rem;border-radius:.35rem;letter-spacing:.05em}
+
+/* ── ANIM ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+.reveal{opacity:0;transform:translateY(32px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  nav{padding:.75rem 1.5rem}
+  .nav-links{display:none}
+  section{padding:4rem 1.5rem}
+  .hero{padding:5rem 1.5rem 3rem}
+  .hero-content{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .composantes,.ben-grid,.timeline{grid-template-columns:1fr 1fr}
+  .problem-grid,.ancrage-grid,.partners-grid,.budget-layout{grid-template-columns:1fr}
+  .impact-list{grid-template-columns:1fr}
+  footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem}
+}
+@media(max-width:600px){
+  .composantes,.ben-grid,.timeline{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">PENA</div>
+  <ul class="nav-links">
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#ancrage">Ancrage</a></li>
+    <li><a href="#budget">Budget</a></li>
+    <li><a href="#partenaires">Partenaires</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Nous rejoindre</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-circles">
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <div class="hero-tag">☀️ &nbsp;École Numérique Solaire</div>
+      <h1 class="hero-title">L'éducation<br>de demain,<br><span>aujourd'hui</span></h1>
+      <p class="hero-sub">Le projet PENA connecte les enfants ruraux de Madagascar au savoir numérique grâce à l'énergie solaire — sans internet, sans réseau électrique.</p>
+      <div class="hero-btns">
+        <a href="#solution" class="btn-primary">Découvrir le projet →</a>
+        <a href="#contact" class="btn-outline">Devenir partenaire</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-stats">
+        <div class="stat-card accent">
+          <div class="stat-num">340</div>
+          <div class="stat-label">bénéficiaires directs — élèves, enseignants, familles</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">24</div>
+          <div class="stat-label">mois de déploiement · 3 phases structurées</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">ODD<br><span style="font-size:1.6rem">4·10</span></div>
+          <div class="stat-label">aligné sur les objectifs de développement durable</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="stat-num">100%</div>
+          <div class="stat-label">autonomie énergétique solaire · hors-ligne</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Défiler</span>
+    <div class="scroll-dot"></div>
+  </div>
+</section>
+
+<!-- PROBLÈME -->
+<section class="problem" id="probleme">
+  <div class="section-inner">
+    <div class="section-tag reveal">Le défi</div>
+    <h2 class="section-title reveal">La fracture numérique<br>éducative en milieu rural</h2>
+    <p class="section-desc reveal">Ambalanirana, commune du district de Tsiroanomandidy, cumule les obstacles : absence d'électricité stable, aucune infrastructure numérique, isolement géographique.</p>
+    <div class="problem-grid">
+      <div class="prob-card reveal">
+        <div class="prob-icon">⚡</div>
+        <div class="prob-title">Absence d'électricité fiable</div>
+        <div class="prob-desc">Coupures chroniques, générateurs coûteux, écoles non alimentées — impossible d'utiliser le moindre équipement numérique.</div>
+        <div class="prob-stat">< 10%</div>
+        <div class="prob-desc" style="font-size:.75rem;margin-top:.2rem">taux d'électrification de la commune</div>
+      </div>
+      <div class="prob-card reveal">
+        <div class="prob-icon">💻</div>
+        <div class="prob-title">Zéro infrastructure numérique</div>
+        <div class="prob-desc">Aucun ordinateur, aucune tablette, aucune connexion dans les établissements scolaires. Les élèves terminent leur scolarité sans jamais toucher un écran.</div>
+        <div class="prob-stat">80%</div>
+        <div class="prob-desc" style="font-size:.75rem;margin-top:.2rem">des habitants sans accès à internet</div>
+      </div>
+      <div class="prob-card reveal">
+        <div class="prob-icon">📚</div>
+        <div class="prob-title">Enseignants non formés au numérique</div>
+        <div class="prob-desc">Aucune formation initiale ni continue à la pédagogie numérique. Les pratiques d'enseignement restent figées faute d'outils et de ressources.</div>
+      </div>
+      <div class="prob-card reveal">
+        <div class="prob-icon">🗺️</div>
+        <div class="prob-title">Isolement pédagogique sévère</div>
+        <div class="prob-desc">Zone enclavée, accès difficile, ressources éducatives rares. Les élèves ruraux accumulent du retard face à leurs pairs urbains — un écart qui se creuse chaque année.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+  <div class="section-inner">
+    <div class="section-tag reveal">Notre réponse</div>
+    <h2 class="section-title reveal">Une solution autonome,<br>résiliente et pérenne</h2>
+    <p class="section-desc reveal">PENA combine énergie solaire, équipements durables et formation pédagogique pour créer un écosystème numérique éducatif complet — sans dépendre du réseau électrique ni d'internet.</p>
+    <div class="composantes">
+      <div class="comp-card c1b reveal">
+        <div class="comp-num">Composante 01</div>
+        <div class="comp-icon">☀️</div>
+        <div class="comp-title">Énergie Solaire</div>
+        <ul class="comp-list">
+          <li>Kit solaire dimensionné sur mesure</li>
+          <li>Autonomie complète 12h/jour</li>
+          <li>Indépendant du réseau JIRAMA</li>
+          <li>Maintenance locale formée</li>
+        </ul>
+      </div>
+      <div class="comp-card c2b reveal">
+        <div class="comp-num">Composante 02</div>
+        <div class="comp-icon">💻</div>
+        <div class="comp-title">Équipements</div>
+        <ul class="comp-list">
+          <li>30 tablettes éducatives durables</li>
+          <li>Serveur local Kolibri / RACHEL</li>
+          <li>Salle numérique dédiée</li>
+          <li>Ressources pédagogiques hors-ligne</li>
+        </ul>
+      </div>
+      <div class="comp-card c3b reveal">
+        <div class="comp-num">Composante 03</div>
+        <div class="comp-icon">🎓</div>
+        <div class="comp-title">Formation</div>
+        <ul class="comp-list">
+          <li>20 enseignants formés méthode TTT</li>
+          <li>Pédagogie numérique intégrée</li>
+          <li>Curriculum aligné sur le MENB</li>
+          <li>Suivi trimestriel continu</li>
+        </ul>
+      </div>
+      <div class="comp-card c4b reveal">
+        <div class="comp-num">Composante 04</div>
+        <div class="comp-icon">🤝</div>
+        <div class="comp-title">Communauté</div>
+        <ul class="comp-list">
+          <li>Gouvernance locale via les APE</li>
+          <li>Ateliers numériques pour adultes</li>
+          <li>Activités génératrices de revenus</li>
+          <li>Transfert de compétences locales</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT -->
+<section class="impact" id="impact">
+  <div class="section-inner">
+    <div class="section-tag reveal">Bénéficiaires & Impact</div>
+    <h2 class="section-title reveal">340 personnes transformées,<br>un modèle réplicable</h2>
+    <p class="section-desc reveal">Un impact direct documenté, mesuré trimestriellement, conçu pour essaimer dans 15 communes rurales similaires à Madagascar.</p>
+    <div class="ben-grid">
+      <div class="ben-card reveal">
+        <div class="ben-icon">🧒</div>
+        <div class="ben-num">200</div>
+        <div class="ben-label">élèves</div>
+        <div class="ben-sub">Primaire · Collège · Lycée</div>
+      </div>
+      <div class="ben-card reveal">
+        <div class="ben-icon">👩‍🏫</div>
+        <div class="ben-num">20</div>
+        <div class="ben-label">enseignants</div>
+        <div class="ben-sub">Formés méthode TTT</div>
+      </div>
+      <div class="ben-card reveal">
+        <div class="ben-icon">👨‍👩‍👧</div>
+        <div class="ben-num">70</div>
+        <div class="ben-label">familles</div>
+        <div class="ben-sub">Sensibilisation numérique</div>
+      </div>
+      <div class="ben-card reveal">
+        <div class="ben-icon">🎓</div>
+        <div class="ben-num">50</div>
+        <div class="ben-label">lycéens</div>
+        <div class="ben-sub">Insertion professionnelle</div>
+      </div>
+    </div>
+    <div class="impact-list">
+      <div class="impact-item reveal">
+        <div class="impact-ico">📈</div>
+        <div class="impact-text">Amélioration mesurable des compétences numériques et scolaires, évaluée trimestriellement par indicateurs SMART.</div>
+      </div>
+      <div class="impact-item reveal">
+        <div class="impact-ico">🌿</div>
+        <div class="impact-text">Autonomie énergétique solaire durable — zéro dépendance au réseau national, zéro coupure pédagogique.</div>
+      </div>
+      <div class="impact-item reveal">
+        <div class="impact-ico">🚀</div>
+        <div class="impact-text">Modèle documenté, réplicable dans 15 communes rurales similaires à Madagascar dès 2027.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ANCRAGE STRATÉGIQUE -->
+<section class="ancrage" id="ancrage">
+  <div class="section-inner">
+    <div class="section-tag reveal">Cadre de référence</div>
+    <h2 class="section-title reveal">Un projet aligné sur les<br>politiques mondiales et nationales</h2>
+    <p class="section-desc reveal">Chaque activité de PENA correspond à un engagement institutionnel précis — ODD, UNICEF, ou politique éducative malgache.</p>
+    <div class="ancrage-grid">
+      <div class="anc-card reveal">
+        <div class="anc-badge" style="background:#EDF5F0;color:#2C6E49">ODD 4 — Éducation de qualité</div>
+        <div class="anc-title">Éducation inclusive et équitable</div>
+        <ul class="anc-items" style="--dot:var(--mid)">
+          <li style="--before-c:#2C6E49">Cible 4.1 : accès à l'éducation primaire et secondaire inclusive pour tous</li>
+          <li style="--before-c:#2C6E49">Cible 4.4 : compétences numériques et techniques pour l'emploi</li>
+          <li style="--before-c:#2C6E49">Cible 4.a : infrastructures éducatives adaptées, sûres et inclusives</li>
+        </ul>
+      </div>
+      <div class="anc-card reveal">
+        <div class="anc-badge" style="background:#E0EFF5;color:#028090">ODD 10 — Réduction des inégalités</div>
+        <div class="anc-title">Inclusion des zones enclavées</div>
+        <ul class="anc-items">
+          <li>Réduire l'écart ville-campagne dans l'accès au numérique éducatif</li>
+          <li>Inclusion des populations vulnérables et des zones marginalisées</li>
+          <li>Autonomisation économique par les compétences numériques</li>
+        </ul>
+      </div>
+      <div class="anc-card reveal">
+        <div class="anc-badge" style="background:#FEF6E0;color:#854F0B">Politique UNICEF Madagascar</div>
+        <div class="anc-title">Child-Friendly Schools & ECW</div>
+        <ul class="anc-items">
+          <li>Child-Friendly Schools : environnement éducatif sûr et inclusif</li>
+          <li>Education Cannot Wait : urgences éducatives structurelles</li>
+          <li>Programme Pays Madagascar UNICEF 2024-2028</li>
+        </ul>
+      </div>
+      <div class="anc-card reveal">
+        <div class="anc-badge" style="background:#FAECE7;color:#993C1D">Éducation Nationale Malgache</div>
+        <div class="anc-title">Plan Sectoriel & Plan Émergence</div>
+        <ul class="anc-items">
+          <li>Plan Sectoriel Éducation (PSE) — axe accès et qualité</li>
+          <li>Politique nationale d'intégration du numérique éducatif</li>
+          <li>Plan Émergence Madagascar — axe capital humain</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHASES -->
+<section class="phases" id="phases">
+  <div class="section-inner">
+    <div class="section-tag reveal">Déploiement</div>
+    <h2 class="section-title reveal" style="color:var(--white)">Plan d'action<br>sur 24 mois</h2>
+    <div class="timeline">
+      <div class="phase-card reveal">
+        <div class="phase-dot" style="background:var(--gold)"></div>
+        <div class="phase-period">Phase 1 · M1 – M6</div>
+        <div class="phase-title">Pilote & Installation</div>
+        <ul class="phase-items">
+          <li>Validation et préparation du site</li>
+          <li>Installation du kit solaire</li>
+          <li>Acquisition et déploiement tablettes</li>
+          <li>Formation initiale enseignants</li>
+        </ul>
+      </div>
+      <div class="phase-card reveal">
+        <div class="phase-dot" style="background:var(--sage)"></div>
+        <div class="phase-period">Phase 2 · M7 – M18</div>
+        <div class="phase-title">Déploiement & Formation</div>
+        <ul class="phase-items">
+          <li>Ouverture officielle salle numérique</li>
+          <li>Curriculum Kolibri intégré en classe</li>
+          <li>Formation TTT complète 20 enseignants</li>
+          <li>Mobilisation et sensibilisation communauté</li>
+        </ul>
+      </div>
+      <div class="phase-card reveal">
+        <div class="phase-dot" style="background:#028090"></div>
+        <div class="phase-period">Phase 3 · M19 – M24</div>
+        <div class="phase-title">Évaluation & Pérennisation</div>
+        <ul class="phase-items">
+          <li>Évaluation d'impact externe</li>
+          <li>Transfert gouvernance aux APE</li>
+          <li>Activation modèle de revenus locaux</li>
+          <li>Rapport final bailleurs & réplication</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section class="budget" id="budget">
+  <div class="section-inner">
+    <div class="section-tag reveal">Financement</div>
+    <h2 class="section-title reveal">Budget & Sources<br>de financement</h2>
+    <div class="budget-layout">
+      <div class="reveal">
+        <div class="budget-total">
+          <div>
+            <div class="bt-label">Enveloppe totale estimée</div>
+            <div class="bt-val">85 000 – 110 000 USD</div>
+          </div>
+          <div style="font-size:.8rem;color:rgba(255,255,255,.4);text-align:right">Durée<br>24 mois</div>
+        </div>
+        <div class="budget-bars">
+          <div class="b-item">
+            <div class="b-label"><span class="b-name">Énergie solaire</span><span class="b-val">32 000 $</span></div>
+            <div class="b-track"><div class="b-fill" style="width:0%;background:var(--gold)" data-w="84%"></div></div>
+          </div>
+          <div class="b-item">
+            <div class="b-label"><span class="b-name">Équipements numériques</span><span class="b-val">28 000 $</span></div>
+            <div class="b-track"><div class="b-fill" style="width:0%;background:var(--mid)" data-w="74%"></div></div>
+          </div>
+          <div class="b-item">
+            <div class="b-label"><span class="b-name">Formation enseignants</span><span class="b-val">18 000 $</span></div>
+            <div class="b-track"><div class="b-fill" style="width:0%;background:#028090" data-w="47%"></div></div>
+          </div>
+          <div class="b-item">
+            <div class="b-label"><span class="b-name">Gestion & Suivi-évaluation</span><span class="b-val">10 000 $</span></div>
+            <div class="b-track"><div class="b-fill" style="width:0%;background:var(--sage)" data-w="26%"></div></div>
+          </div>
+          <div class="b-item">
+            <div class="b-label"><span class="b-name">Communauté & pérennisation</span><span class="b-val">7 000 $</span></div>
+            <div class="b-track"><div class="b-fill" style="width:0%;background:#A8C8B4" data-w="18%"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal">
+        <p style="font-size:.8rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem">Sources de financement</p>
+        <div class="funders">
+          <div class="funder-row">
+            <div class="funder-left"><div class="funder-dot" style="background:var(--mid)"></div><div class="funder-name">UNICEF Madagascar</div></div>
+            <div class="funder-pct">35%</div>
+          </div>
+          <div class="funder-row">
+            <div class="funder-left"><div class="funder-dot" style="background:#028090"></div><div class="funder-name">Ambassades & Coopération</div></div>
+            <div class="funder-pct">25%</div>
+          </div>
+          <div class="funder-row">
+            <div class="funder-left"><div class="funder-dot" style="background:var(--gold)"></div><div class="funder-name">Fondation Orange / ZAP</div></div>
+            <div class="funder-pct">20%</div>
+          </div>
+          <div class="funder-row">
+            <div class="funder-left"><div class="funder-dot" style="background:#4C956C"></div><div class="funder-name">CISCO / Entreprises RSE</div></div>
+            <div class="funder-pct">15%</div>
+          </div>
+          <div class="funder-row">
+            <div class="funder-left"><div class="funder-dot" style="background:#A8C8B4"></div><div class="funder-name">Apport communautaire local</div></div>
+            <div class="funder-pct">5%</div>
+          </div>
+        </div>
+        <p style="font-size:.78rem;color:var(--muted);margin-top:1.25rem;font-style:italic;line-height:1.6">Pérennisation : ateliers numériques payants, services d'impression, maintenance locale gérée par les APE.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTENAIRES -->
+<section class="partners" id="partenaires">
+  <div class="section-inner">
+    <div class="section-tag reveal">Écosystème</div>
+    <h2 class="section-title reveal">Partenaires &<br>Niveaux d'engagement</h2>
+    <p class="section-desc reveal" style="color:rgba(255,255,255,.55)">PENA cherche des partenaires qui partagent sa vision : une Madagascar où chaque enfant, quelle que soit sa localisation, accède à une éducation de qualité.</p>
+    <div class="partners-grid">
+      <div class="partner-card reveal">
+        <div class="partner-type" style="color:var(--sage)">Bailleur principal</div>
+        <div class="partner-name">UNICEF Madagascar</div>
+        <div class="partner-role">Financement principal, alignement sur la politique éducative nationale, légitimité internationale, suivi-évaluation.</div>
+        <div class="partner-offer">↳ Visibilité nationale, rapports d'impact, co-branding institutionnel</div>
+      </div>
+      <div class="partner-card reveal">
+        <div class="partner-type" style="color:#4EC7D5">Partenaire technique</div>
+        <div class="partner-name">CISCO Networking Academy</div>
+        <div class="partner-role">Formation numérique certifiante, ressources pédagogiques, accès au réseau mondial d'alumni et de formateurs.</div>
+        <div class="partner-offer">↳ Logo sur matériaux, accès au réseau d'anciens, rapport RSE</div>
+      </div>
+      <div class="partner-card reveal">
+        <div class="partner-type" style="color:var(--gold)">Partenaire financier RSE</div>
+        <div class="partner-name">Fondation Orange / ZAP</div>
+        <div class="partner-role">Financement des équipements, possible connectivité future, ancrage dans l'écosystème télécom malgache.</div>
+        <div class="partner-offer">↳ Rapport RSE annuel, couverture médiatique locale et nationale</div>
+      </div>
+      <div class="partner-card reveal">
+        <div class="partner-type" style="color:#E8A07A">Partenaire institutionnel</div>
+        <div class="partner-name">DREN Tsiroanomandidy</div>
+        <div class="partner-role">Légitimité institutionnelle, intégration dans le curriculum national, facilitation avec les établissements scolaires.</div>
+        <div class="partner-offer">↳ Lettre d'appui officielle, suivi MENB, reconnaissance nationale</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="contact">
+  <div class="section-inner">
+    <div class="cta-inner">
+      <div class="section-tag" style="text-align:center">Rejoignez-nous</div>
+      <h2 class="section-title reveal" style="text-align:center">Ensemble, construisons<br>l'école de demain</h2>
+      <p class="section-desc reveal" style="text-align:center">Le projet PENA est prêt. Il ne manque que votre engagement. Que vous soyez bailleur, partenaire technique ou institution, il y a une place pour vous.</p>
+      <div class="cta-btns reveal">
+        <a href="mailto:projetpena@gmail.com" class="btn-primary">✉️ &nbsp;Nous contacter</a>
+        <a href="#solution" class="btn-outline" style="color:var(--forest);border-color:rgba(26,60,42,.25)">Revoir le projet</a>
+      </div>
+      <div class="cta-card reveal">
+        <div class="cta-contact-label">Contact direct</div>
+        <div class="cta-contact-val"><a href="mailto:projetpena@gmail.com">projetpena@gmail.com</a></div>
+        <div class="cta-divider"></div>
+        <div class="cta-contact-label">Localisation</div>
+        <div class="cta-contact-val">Ambalanirana · District de Tsiroanomandidy · Madagascar</div>
+        <div class="cta-divider"></div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
+          <span style="background:var(--card);color:var(--mid);font-size:.75rem;padding:.3rem .7rem;border-radius:2rem;border:1px solid rgba(44,110,73,.15)">ODD 4</span>
+          <span style="background:var(--card);color:var(--mid);font-size:.75rem;padding:.3rem .7rem;border-radius:2rem;border:1px solid rgba(44,110,73,.15)">ODD 10</span>
+          <span style="background:var(--card);color:var(--mid);font-size:.75rem;padding:.3rem .7rem;border-radius:2rem;border:1px solid rgba(44,110,73,.15)">UNICEF</span>
+          <span style="background:var(--card);color:var(--mid);font-size:.75rem;padding:.3rem .7rem;border-radius:2rem;border:1px solid rgba(44,110,73,.15)">MENB</span>
+          <span style="background:var(--card);color:var(--mid);font-size:.75rem;padding:.3rem .7rem;border-radius:2rem;border:1px solid rgba(44,110,73,.15)">Plan Émergence MG</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">PENA</div>
+  <div class="foot-text">© 2025 Projet École Numérique Ambalanirana · Tous droits réservés</div>
+  <div class="odd-badges">
+    <span class="odd-b">ODD 4</span>
+    <span class="odd-b">ODD 10</span>
+    <span class="odd-b">UNICEF</span>
+  </div>
+</footer>
+
+<script>
+// ── Scroll reveal ──
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// ── Budget bar animation ──
+const barObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.b-fill').forEach(b => {
+        b.style.width = b.dataset.w;
+      });
+    }
+  });
+}, { threshold: 0.3 });
+const budgetSection = document.querySelector('.budget');
+if(budgetSection) barObs.observe(budgetSection);
+
+// ── Shrink nav on scroll ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('nav');
+  if(window.scrollY > 60){
+    nav.style.padding = '.6rem 4rem';
+    nav.style.background = 'rgba(26,60,42,.98)';
+  } else {
+    nav.style.padding = '1rem 4rem';
+    nav.style.background = 'rgba(26,60,42,.95)';
+  }
+});
+</script>
+</body>
+</html>
